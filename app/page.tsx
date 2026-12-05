@@ -65,7 +65,7 @@ const reasons = [
 
 export default function Home() {
   return (
-    <main className="min-h-screen overflow-hidden bg-[#070B14] text-white">
+    <main className="animated-bg min-h-screen bg-[#070b14] text-white">
       {/* Navbar */}
       <header className="relative z-20 border-b border-white/[0.07]">
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-10">
@@ -193,22 +193,29 @@ export default function Home() {
                 </span>
               </div>
 
-              <div className="py-10 text-center">
-                <div className="mx-auto flex h-28 w-28 items-center justify-center rounded-[30px] border border-blue-400/30 bg-gradient-to-br from-blue-500/20 to-purple-500/20 shadow-lg shadow-blue-500/10">
-                  <ShieldCheck
-                    size={65}
-                    strokeWidth={1.3}
-                    className="text-blue-300"
-                  />
-                </div>
-                <h2 className="mt-7 text-2xl font-bold">
-                  Digital Protection
-                </h2>
-                <p className="mt-2 text-sm text-slate-400">
-                  Secure. Build. Innovate.
-                </p>
-              </div>
+              
+<div className="cyber-shield-scene">
+  <div className="cyber-floor"></div>
+  <div className="cyber-beam beam-one"></div>
+  <div className="cyber-beam beam-two"></div>
+  <div className="cyber-beam beam-three"></div>
 
+  <div className="cyber-shield">
+    <ShieldCheck
+      size={85}
+      strokeWidth={1.3}
+      className="text-blue-300"
+    />
+  </div>
+</div>
+
+<h2 className="mt-7 text-2xl font-bold">
+  Digital Protection
+</h2>
+
+<p className="mt-2 text-sm text-slate-400">
+  Secure. Build. Innovate.
+</p>
               <div className="grid grid-cols-2 gap-3">
                 <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
                   <LockKeyhole className="mb-3 text-blue-400" size={22} />
@@ -411,10 +418,9 @@ export default function Home() {
             </div>
           </div>
 
-          <p className="text-xs text-slate-500">
-            &copy; {new Date().getFullYear()} Mendsec Innovations Private Limited.
-            All rights reserved.
-          </p>
+         <p className="text-xs text-slate-500">
+  Copyright 2026 Mendsec Innovations Private Limited. All rights reserved.
+</p>
         </div>
       </footer>
     </main>

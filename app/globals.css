@@ -77,3 +77,188 @@ a {
   background: rgba(59,130,246,0.4);
   color: white;
 }
+/* Animated Tech Background */
+body {
+  background: #070b14;
+  overflow-x: hidden;
+}
+
+.animated-bg {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.animated-bg::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(37, 99, 235, 0.22), transparent 30%),
+    radial-gradient(circle at 80% 40%, rgba(147, 51, 234, 0.20), transparent 30%),
+    radial-gradient(circle at 50% 80%, rgba(6, 182, 212, 0.12), transparent 30%);
+  animation: backgroundMove 14s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.animated-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 55px 55px;
+  animation: gridMove 18s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes backgroundMove {
+  0% {
+    transform: translate(-3%, -2%) rotate(0deg) scale(1);
+  }
+  100% {
+    transform: translate(3%, 2%) rotate(8deg) scale(1.15);
+  }
+}
+
+@keyframes gridMove {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 55px 55px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-bg::before,
+  .animated-bg::after {
+    animation: none;
+  }
+}
+/* Cyber Shield Animation */
+
+.cyber-shield-scene {
+  position: relative;
+  width: 240px;
+  height: 210px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 700px;
+}
+
+.cyber-floor {
+  position: absolute;
+  bottom: 12px;
+  width: 190px;
+  height: 90px;
+  transform: rotateX(60deg);
+  background:
+    linear-gradient(rgba(0, 174, 255, .45) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 174, 255, .45) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border: 1px solid rgba(0, 174, 255, .5);
+  box-shadow: 0 0 20px #087cff, inset 0 0 25px #087cff;
+  animation: circuitPulse 2s ease-in-out infinite alternate;
+}
+
+.cyber-shield {
+  z-index: 2;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 125px;
+  height: 125px;
+  border: 1px solid rgba(96, 165, 250, .6);
+  border-radius: 28px;
+  background: linear-gradient(145deg, #102d50, #071323);
+  box-shadow:
+    0 0 20px rgba(0, 132, 255, .6),
+    inset 0 0 20px rgba(0, 132, 255, .25);
+  animation: shieldFloat 3s ease-in-out infinite;
+}
+
+.cyber-shield svg {
+  filter: drop-shadow(0 0 12px #168bff);
+}
+
+.cyber-beam {
+  position: absolute;
+  bottom: 60px;
+  width: 2px;
+  height: 65px;
+  background: linear-gradient(transparent, #00bfff, transparent);
+  box-shadow: 0 0 12px #00bfff;
+  animation: beamGlow 2s infinite;
+}
+
+.beam-one { left: 35px; }
+.beam-two { right: 35px; animation-delay: .5s; }
+.beam-three { left: 50%; animation-delay: 1s; }
+
+@keyframes shieldFloat {
+  0%, 100% { transform: translateY(0) rotateY(-8deg); }
+  50% { transform: translateY(-16px) rotateY(8deg); }
+}
+
+@keyframes circuitPulse {
+  from { opacity: .5; box-shadow: 0 0 12px #087cff; }
+  to { opacity: 1; box-shadow: 0 0 30px #087cff; }
+}
+
+@keyframes beamGlow {
+  0%, 100% { opacity: .2; transform: scaleY(.6); }
+  50% { opacity: 1; transform: scaleY(1.2); }
+}
+@keyframes shieldFloat {
+  0% {
+    transform: translateY(0) rotateY(0deg) rotateZ(-3deg);
+  }
+
+  25% {
+    transform: translateY(-8px) rotateY(90deg) rotateZ(0deg);
+  }
+
+  50% {
+    transform: translateY(-14px) rotateY(180deg) rotateZ(3deg);
+  }
+
+  75% {
+    transform: translateY(-8px) rotateY(270deg) rotateZ(0deg);
+  }
+
+  100% {
+    transform: translateY(0) rotateY(360deg) rotateZ(-3deg);
+  }
+}
+
+
+.cyber-image-scene {
+  width: 100%;
+  max-width: 390px;
+  margin: auto;
+  perspective: 1000px;
+}
+
+.cyber-shield-image {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 20px rgba(0, 150, 255, 0.5));
+  animation: cyberFloat 5s ease-in-out infinite;
+}
+
+@keyframes cyberFloat {
+  0%, 100% {
+    transform: translateY(0) rotateY(-4deg);
+  }
+  50% {
+    transform: translateY(-12px) rotateY(4deg);
+  }
+}
